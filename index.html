@@ -175,7 +175,27 @@ $('.lang').onclick=()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('lan
 $$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 // screenshot viewer
 const dlg=$('dialog'),big=dlg.querySelector('img');
-$$('.shot').forEach(b=>{const i=b.querySelector('img');i.onerror=()=>b.remove();b.onclick=()=>{big.src=i.src.replace('=w1052-h592','=w1440-h2560');big.alt=i.alt;dlg.showModal()}});
+const bind=b=>{const i=b.querySelector('img');i.onerror=()=>b.remove();b.onclick=()=>{big.src=i.src.replace('=w1052-h592','=w1440-h2560');big.alt=i.alt;dlg.showModal()}};
+$$('.shot').forEach(bind);
+// live Play Store data (data.json is refreshed daily by GitHub Actions)
+const safe=u=>typeof u==='string'&&u.startsWith('https://play-lh.googleusercontent.com/');
+fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ for(const [key,a] of Object.entries(data)){
+  const sec=document.getElementById(key);if(!sec||!a)continue;
+  const meta=sec.querySelector('.meta').children;
+  if(a.title)sec.querySelector('h2').textContent=a.title;
+  if(a.score)meta[0].textContent='★ '+Number(a.score).toFixed(1);
+  if(a.ratings)meta[1].textContent=a.ratings.toLocaleString('en-IN')+' reviews';
+  if(a.installs)meta[2].textContent=a.installs+' downloads';
+  if(a.updated){const el=document.createElement('span');el.textContent='Updated: '+a.updated;sec.querySelector('.meta').append(el)}
+  if(safe(a.icon))sec.querySelector('.icon').src=a.icon+'=w240-h240';
+  const list=(a.screenshots||[]).filter(safe);
+  if(list.length)sec.querySelector('.rail').replaceChildren(...list.map((u,n)=>{
+   const b=document.createElement('button'),i=new Image();b.type='button';b.className='shot';
+   i.loading='lazy';i.referrerPolicy='no-referrer';i.alt=(a.title||'App')+' screenshot '+(n+1);
+   b.setAttribute('aria-label',i.alt);b.append(i);bind(b);i.src=u+'=w1052-h592';return b}));
+ }
+}).catch(()=>{});
 dlg.onclick=e=>{if(e.target!==big)dlg.close()};
 // share
 $$('.share').forEach(b=>b.onclick=async()=>{const d={title:b.dataset.title,url:b.dataset.url};
