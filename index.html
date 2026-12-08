@@ -219,7 +219,7 @@ const VOLUME=0.12; // aawaz: 0.05 aur dheemi, 0.30 thodi tez
 const btn=document.querySelector('.om-btn'),AC=window.AudioContext||window.webkitAudioContext;
 let want=true;try{want=localStorage.getItem('om')!=='off'}catch(e){}
 let file=null,ctx,out,formants,voice,next=0,timer;
-fetch('om.mp3',{method:'HEAD'}).then(r=>{if(r.ok){file=new Audio('om.mp3');file.loop=true;file.volume=VOLUME*4}}).catch(()=>{});
+file=new Audio('om.mp3');file.loop=true;file.volume=VOLUME*4;
 const playing=()=>file&&!file.paused||ctx&&ctx.state==='running'&&!!timer;
 const show=()=>{const on=!!playing();btn.textContent=on?'🔊':'🔇';btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on)};
 function build(){
