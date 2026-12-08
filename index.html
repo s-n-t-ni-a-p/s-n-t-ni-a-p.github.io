@@ -91,6 +91,8 @@ dialog button{display:block;margin:10px auto 0}
 .om-btn{position:fixed;z-index:16;right:14px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#0b0610d9;color:var(--gold2);font-size:1.25rem;cursor:pointer}
 .om-btn.on{box-shadow:0 0 18px #e7c57a77}
 @media(max-width:760px){.om-btn{bottom:calc(76px + env(safe-area-inset-bottom))}}
+.days{font:700 2.4rem "Cormorant Garamond",serif;color:var(--gold)}
+.visits{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 22px;background:var(--panel)}.visits[hidden]{display:none}.visits strong{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -98,7 +100,7 @@ dialog button{display:block;margin:10px auto 0}
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top"><img src="https://play-lh.googleusercontent.com/sk0wynV0SX1klVKI9MiaxGE5bI2oy6-cvqggVUz4dCezOYVMjNy9EH5q7AeV-5mlxnE=s80" alt="" referrerpolicy="no-referrer">Sanatani Apps</a>
-  <nav><a href="#radha">Radha Krishna</a><a href="#mahadev">Mahadev</a><a href="#faq">FAQ</a><button class="lang" type="button">English</button></nav>
+  <nav><a href="#radha">Radha Krishna</a><a href="#mahadev">Mahadev</a><a href="#utsav" data-en="Festivals">त्योहार</a><a href="#faq">FAQ</a><button class="lang" type="button">English</button></nav>
  </div>
  <div class="progress"></div>
 </header>
@@ -144,12 +146,17 @@ dialog button{display:block;margin:10px auto 0}
   <p class="privacy"><a href="https://sanataniapps.blogspot.com/p/mahadev-lord-shiva-wallpapers.html" target="_blank" rel="noopener">Privacy Policy: Mahadev Lord Shiva Wallpapers</a></p>
  </div>
 </section>
+<section id="utsav"><div class="wrap center">
+ <h2 data-en="Coming festivals">आने वाले त्योहार</h2>
+ <ul class="grid"><li class="card reveal fest" data-date="2027-03-06"><b aria-hidden="true">🔱</b><h3 data-en="Maha Shivratri">महाशिवरात्रि</h3><p data-en="6 March 2027">6 मार्च 2027</p><p><strong class="days"></strong> <span class="left" data-en="days left">दिन बाकी</span></p></li><li class="card reveal fest" data-date="2027-03-22"><b aria-hidden="true">🎨</b><h3 data-en="Holi">होली</h3><p data-en="22 March 2027">22 मार्च 2027</p><p><strong class="days"></strong> <span class="left" data-en="days left">दिन बाकी</span></p></li><li class="card reveal fest" data-date="2027-08-25"><b aria-hidden="true">🦚</b><h3 data-en="Janmashtami">जन्माष्टमी</h3><p data-en="25 August 2027">25 अगस्त 2027</p><p><strong class="days"></strong> <span class="left" data-en="days left">दिन बाकी</span></p></li><li class="card reveal fest" data-date="2027-09-08"><b aria-hidden="true">🌸</b><h3 data-en="Radha Ashtami">राधाष्टमी</h3><p data-en="8 September 2027">8 सितंबर 2027</p><p><strong class="days"></strong> <span class="left" data-en="days left">दिन बाकी</span></p></li></ul>
+</div></section>
 <section id="faq"><div class="wrap faq"><h2 class="center" data-en="Your questions">आपके सवाल</h2><details class="reveal"><summary data-en="Are the apps free?">क्या ऐप मुफ़्त हैं?</summary><p data-en="Both apps are free to download from Google Play. They contain ads.">दोनों ऐप Google Play से मुफ़्त डाउनलोड होते हैं। इनमें विज्ञापन दिखते हैं।</p></details><details class="reveal"><summary data-en="How do I set a lock screen wallpaper?">लॉक स्क्रीन पर वॉलपेपर कैसे लगाएँ?</summary><p data-en="Choose a photo in the app, tap Set Wallpaper and select Lock Screen.">ऐप में फ़ोटो चुनें, Set Wallpaper दबाएँ और Lock Screen चुनें।</p></details><details class="reveal"><summary data-en="How do I share a status on WhatsApp?">स्टेटस WhatsApp पर कैसे भेजें?</summary><p data-en="Open a video or photo, tap Share and choose WhatsApp.">वीडियो या फ़ोटो खोलें, Share दबाएँ और WhatsApp चुनें।</p></details><details class="reveal"><summary data-en="How do I get help?">सहायता कैसे मिलेगी?</summary><p data-en="Write to us at sanataniapps@gmail.com.">हमें sanataniapps@gmail.com पर लिखें।</p></details></div></section>
 <section class="cta center"><div class="wrap reveal"><h2 data-en="Begin your daily darshan">आज ही दर्शन शुरू करें</h2>
  <div class="actions"><a class="btn" href="https://play.google.com/store/apps/dev?id=6643956476319621781" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span data-en="See all our apps">हमारे सभी ऐप देखें</span></a></div></div></section>
 </main>
 <footer>
  <div class="wrap">
+  <p class="visits" hidden>👁️ <span data-en="Total visitors:">कुल दर्शनार्थी:</span> <strong id="vTotal"></strong> &nbsp;|&nbsp; <span data-en="Today:">आज:</span> <strong id="vToday"></strong></p>
   <p>📧 <a href="mailto:sanataniapps@gmail.com">sanataniapps@gmail.com</a></p>
   <p><a href="https://play.google.com/store/apps/dev?id=6643956476319621781" target="_blank" rel="noopener">Google Play: Sanatani Apps</a></p>
   <p class="fine" data-en="If you own any content and want it removed, email us with proof of ownership.">किसी सामग्री पर आपका अधिकार है और आप उसे हटवाना चाहते हैं, तो स्वामित्व के प्रमाण के साथ हमें ईमेल करें।</p>
@@ -255,6 +262,27 @@ const unlock=e=>{if(btn.contains(e.target))return;if(want&&!playing())start();if
 events.forEach(n=>addEventListener(n,unlock,true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(want&&(ctx||file))start()});
 show();if(want)start();
+})();
+
+// festival countdown: past festivals hide automatically
+(()=>{const today=new Date();today.setHours(0,0,0,0);
+document.querySelectorAll('.fest').forEach(c=>{const n=Math.round((new Date(c.dataset.date+'T00:00:00')-today)/864e5);
+ if(n<0){c.remove();return}c.querySelector('.days').textContent=n||'🙏';if(!n)c.querySelector('.left').remove()});
+if(!document.querySelector('.fest'))document.getElementById('utsav').hidden=true})();
+
+// visitor counter (free Abacus service, counts once a day per browser)
+(async()=>{
+const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+let fresh=location.hostname.endsWith('github.io');
+try{if(localStorage.getItem('counted')===day)fresh=false}catch(e){}
+const ask=async key=>{const r=await fetch(`https://abacus.jasoncameron.dev/${fresh?'hit':'get'}/sanatani-apps-site/${key}`);if(!r.ok)throw 0;return (await r.json()).value};
+try{
+ const [all,now]=await Promise.all([ask('visits'),ask('day-'+day)]);
+ if(fresh)try{localStorage.setItem('counted',day)}catch(e){}
+ document.getElementById('vTotal').textContent=all.toLocaleString('en-IN');
+ document.getElementById('vToday').textContent=now.toLocaleString('en-IN');
+ document.querySelector('.visits').hidden=false;
+}catch(e){}
 })();
 </script>
 </body>
