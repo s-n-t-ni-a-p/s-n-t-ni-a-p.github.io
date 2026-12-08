@@ -1,0 +1,36 @@
+name: Update Play Store data
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # roz subah lagbhag 6:00 IST
+  workflow_dispatch:        # "Run workflow" button
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install google-play-scraper==1.4.0
+      - run: python scripts/update_play_data.py
+      - name: Save changes and rebuild website
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Play Store data"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
